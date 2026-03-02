@@ -1,21 +1,25 @@
-public class PalindromeCheckerApp {
+class UseCase9PalindromeCheckerApp {
+
+    static boolean isPalindrome(String s, int start, int end) {
+
+        if (start >= end)
+            return true;
+
+        if (s.charAt(start) != s.charAt(end))
+            return false;
+
+        return isPalindrome(s, start + 1, end - 1);
+    }
 
     public static void main(String[] args) {
 
-        // Application Entry Message
-        System.out.println("=====================================");
-        System.out.println("      PALINDROME CHECKER APP");
-        System.out.println("=====================================");
+        String word = "madam";
 
-        // Application Information
-        System.out.println("Version : 1.0");
-        System.out.println("Developer : Piyasha Chakraborty");
+        System.out.println("Checking word: " + word);
 
-        System.out.println("-------------------------------------");
-        System.out.println("Welcome to the Palindrome Checker Application!");
-        System.out.println("Application Started Successfully.");
-        System.out.println("-------------------------------------");
-
-        // Program will continue to next use case
+        if (isPalindrome(word, 0, word.length() - 1))
+            System.out.println("Result: It is a Palindrome.");
+        else
+            System.out.println("Result: Not a Palindrome.");
     }
 }
