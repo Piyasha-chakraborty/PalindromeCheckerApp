@@ -1,21 +1,28 @@
-public class PalindromeCheckerApp {
+public class PalindromeCheckerApp  {
 
     public static void main(String[] args) {
 
-        // Application Entry Message
-        System.out.println("=====================================");
-        System.out.println("      PALINDROME CHECKER APP");
-        System.out.println("=====================================");
+        String original = "Madam In Eden";
 
-        // Application Information
-        System.out.println("Version : 1.0");
-        System.out.println("Developer : Piyasha Chakraborty");
+        System.out.println("Original Input : " + original);
 
-        System.out.println("-------------------------------------");
-        System.out.println("Welcome to the Palindrome Checker Application!");
-        System.out.println("Application Started Successfully.");
-        System.out.println("-------------------------------------");
+        // Step 1: Normalize string (remove spaces and convert to lowercase)
+        String normalized = original.replaceAll("\\s+", "").toLowerCase();
 
-        // Program will continue to next use case
+        System.out.println("Normalized Input : " + normalized);
+
+        // Step 2: Reverse normalized string
+        String reversed = "";
+
+        for (int i = normalized.length() - 1; i >= 0; i--) {
+            reversed += normalized.charAt(i);
+        }
+
+        // Step 3: Compare
+        if (normalized.equals(reversed)) {
+            System.out.println("Result: It is a Palindrome (Ignoring case & spaces).");
+        } else {
+            System.out.println("Result: Not a Palindrome.");
+        }
     }
 }
