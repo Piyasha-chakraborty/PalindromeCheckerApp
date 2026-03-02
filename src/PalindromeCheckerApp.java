@@ -1,21 +1,41 @@
 public class PalindromeCheckerApp {
 
+    public static boolean reverseMethod(String input) {
+        String reversed = "";
+        for (int i = input.length() - 1; i >= 0; i--)
+            reversed += input.charAt(i);
+        return input.equals(reversed);
+    }
+
+    public static boolean twoPointerMethod(String input) {
+        int left = 0;
+        int right = input.length() - 1;
+
+        while (left < right) {
+            if (input.charAt(left) != input.charAt(right))
+                return false;
+            left++;
+            right--;
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
 
-        // Application Entry Message
-        System.out.println("=====================================");
-        System.out.println("      PALINDROME CHECKER APP");
-        System.out.println("=====================================");
+        String word = "madam";
 
-        // Application Information
-        System.out.println("Version : 1.0");
-        System.out.println("Developer : Piyasha Chakraborty");
+        long start1 = System.nanoTime();
+        boolean result1 = reverseMethod(word);
+        long end1 = System.nanoTime();
 
-        System.out.println("-------------------------------------");
-        System.out.println("Welcome to the Palindrome Checker Application!");
-        System.out.println("Application Started Successfully.");
-        System.out.println("-------------------------------------");
+        long start2 = System.nanoTime();
+        boolean result2 = twoPointerMethod(word);
+        long end2 = System.nanoTime();
 
-        // Program will continue to next use case
+        System.out.println("Reverse Method Result: " + result1);
+        System.out.println("Execution Time: " + (end1 - start1) + " ns");
+
+        System.out.println("Two Pointer Method Result: " + result2);
+        System.out.println("Execution Time: " + (end2 - start2) + " ns");
     }
 }
