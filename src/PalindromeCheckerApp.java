@@ -1,21 +1,30 @@
+class PalindromeChecker {
+
+    public boolean checkPalindrome(String input) {
+        String reversed = "";
+
+        for (int i = input.length() - 1; i >= 0; i--) {
+            reversed += input.charAt(i);
+        }
+
+        return input.equals(reversed);
+    }
+}
+
 public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        // Application Entry Message
-        System.out.println("=====================================");
-        System.out.println("      PALINDROME CHECKER APP");
-        System.out.println("=====================================");
+        String word = "madam";
 
-        // Application Information
-        System.out.println("Version : 1.0");
-        System.out.println("Developer : Piyasha Chakraborty");
+        PalindromeChecker checker = new PalindromeChecker();
 
-        System.out.println("-------------------------------------");
-        System.out.println("Welcome to the Palindrome Checker Application!");
-        System.out.println("Application Started Successfully.");
-        System.out.println("-------------------------------------");
+        System.out.println("Input: " + word);
 
-        // Program will continue to next use case
+        if (checker.checkPalindrome(word)) {
+            System.out.println("Result: It is a Palindrome.");
+        } else {
+            System.out.println("Result: Not a Palindrome.");
+        }
     }
 }
