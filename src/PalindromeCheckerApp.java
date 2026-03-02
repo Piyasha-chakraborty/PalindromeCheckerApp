@@ -1,21 +1,61 @@
-public class PalindromeCheckerApp {
+interface PalindromeStrategy {
+    boolean isPalindrome(String input);
+}
 
+class StackStrategy implements PalindromeStrategy {
+    public boolean isPalindrome(String input) {
+        java.util.Stack<Character> stack = new java.util.Stack<>();
+        for (char c : input.toCharArray())
+            stack.push(c);
+
+        String reversed = "";
+        while (!stack.isEmpty())
+            reversed += stack.pop();
+
+        return input.equals(reversed);
+    }
+}
+
+class DequeStrategy implements PalindromeStrategy {
+    public boolean isPalindrome(String input) {
+        java.util.Deque<Character> deque = new java.util.ArrayDeque<>();
+
+        for (char c : input.toCharArray())
+            deque.add(c);
+
+        while (deque.size() > 1)
+            if (!deque.removeFirst().equals(deque.removeLast()))
+                return false;
+
+        return true;
+    }
+}
+
+class PalindromeContext {
+    private PalindromeStrategy strategy;
+
+    public PalindromeContext(PalindromeStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public void setStrategy(PalindromeStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public boolean execute(String input) {
+        return strategy.isPalindrome(input);
+    }
+}
+
+public class PalindromeCheckerApp {
     public static void main(String[] args) {
 
-        // Application Entry Message
-        System.out.println("=====================================");
-        System.out.println("      PALINDROME CHECKER APP");
-        System.out.println("=====================================");
+        String word = "madam";
 
-        // Application Information
-        System.out.println("Version : 1.0");
-        System.out.println("Developer : Piyasha Chakraborty");
+        PalindromeContext context = new PalindromeContext(new StackStrategy());
+        System.out.println("Stack Strategy Result: " + context.execute(word));
 
-        System.out.println("-------------------------------------");
-        System.out.println("Welcome to the Palindrome Checker Application!");
-        System.out.println("Application Started Successfully.");
-        System.out.println("-------------------------------------");
-
-        // Program will continue to next use case
+        context.setStrategy(new DequeStrategy());
+        System.out.println("Deque Strategy Result: " + context.execute(word));
     }
 }
